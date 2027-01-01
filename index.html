@@ -1,103 +1,495 @@
 
 <!DOCTYPE html>
-<html>
-    <head>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div id="date-time"></div>
-        <div id="moving-header-container">
-            <h2 id="welcome-header">به صفحه شخصی دکتر علیرضا جعفری خوش آمدید</h2>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>صفحه شخصی مهندس علیرضا جعفری</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            direction: rtl;
+            text-align: right;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        #date-time {
+            text-align: center;
+            margin: 15px;
+            font-size: 15px;
+        }
+
+        #moving-header-container {
+            text-align: center;
+            overflow: hidden;
+            margin: 20px auto;
+        }
+
+        #welcome-header {
+            animation: welcomeAnimation 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes welcomeAnimation {
+            from {
+                transform: translateX(15px);
+            }
+            to {
+                transform: translateX(-15px);
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .profile-image img {
+            width: 250px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .profile-info ul {
+            line-height: 2;
+        }
+
+        .profile-info li {
+            margin-bottom: 8px;
+        }
+
+        .profile-info h1 {
+            font-size: 25px;
+        }
+
+        .profile-info h2 {
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px auto;
+        }
+
+        .tablink {
+            cursor: pointer;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .tablink.active {
+            background-color: #245b8f;
+            color: white;
+        }
+
+        .tabcontent {
+            padding: 20px;
+            line-height: 2.2;
+        }
+
+        .tabcontent h3 {
+            margin-bottom: 15px;
+        }
+
+        .tabcontent a {
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .profile-info h2 {
+                font-size: 14px;
+            }
+
+            .tablink {
+                padding: 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- تاریخ و ساعت -->
+    <div id="date-time"></div>
+
+    <!-- عنوان خوشامدگویی -->
+    <div id="moving-header-container">
+        <h2 id="welcome-header">
+            به صفحه شخصی دکتر علیرضا جعفری خوش آمدید
+        </h2>
+    </div>
+
+    <!-- اطلاعات اصلی پروفایل -->
+    <div class="container">
+
+        <div class="profile-image">
+            <img src="BBBBB.png" alt="عکس شخصی علیرضا جعفری">
         </div>
-        <div class="container">
-            <div class="badge">
-                <div class="image/ChatGPT Image Aug 30, 2026, 03_18_18 PM">
-                    <img src="file_000000002fa48210a570db12b6fdeba6.png" alt="عکس اصلی">
-                </div>
-                <div class="info">
-                    <ul>
-                        <li><h1>مهندس علیرضا جعفری</h1></li>
-                        <li><h2>فارغ التحصیل کارشناسی ارشد مهندسی برق - گرایش سیستم قدرت - دانشگاه صنعتی شیراز</h2></li>
-                         <li><h2>فارغ التحصیل کارشناسی مهندسی برق -  گرایش کنترل و ابزاردقیق - دانشگاه صنعتی شیراز</h2></li>
-                        <li><h2>رتبه اول گرایش سیستم قدرت دانشگاه صنعتی شیراز </h2></li>
-                        <li><h2>رتبه اول گرایش کنترل دانشگاه صنعتی شیراز </h2></li>
-                        <li><h2>پذیرفته شده بدون آزمون مقطع دکتری تخصیی  مهندسی برق گرایش قدرت با سهمیه استعداد های درخشان در دانشگاه صنعتی شیراز  </h2></li>
-                        <li><h2>دانشجوی دکتری تخصصی  مهندسی برق - گرایش قدرت - دانشگاه صنعتی شیراز  </h2></li>                  
-                        <li><h2> کارشناس تحلیل سیستم های انرژی - مرکز مطالعات انرژی و سیستم های قدرت - دانشگاه صنعتی شیراز   </h2></li>
-                        <li><h2>  دستیار ویژه اساتید در برگزاری کلاس حل تمرین دروس پایه و تخصصی مهندسی برق در دانشگاه صنعتی شیراز </h2></li>
-                    </ul>
-                </div>
-            </div>
-            <hr style="width: 80%;">
 
-            <!-- Tabs for different sections -->
-            <div class="tabs">
-                <button class="tablink active" onclick="openTab(event, 'personality')"> مشخصات فردي </button>
-                <button class="tablink " onclick="openTab(event, 'projects')">سوابق پروژه ها</button>
-                <button class="tablink" onclick="openTab(event, 'organization')">سوابق تشکیلاتی</button>
-                <button class="tablink" onclick="openTab(event, 'interests')">علایق</button>
-                <button class="tablink" onclick="openTab(event, 'contact')">راه های ارتباطی</button>
-            </div>
-            <div id="personality" class="tabcontent" >
-                <h3>مشخصات فردي :</h3>
-                <ul>
-                    <li>دوران تحصيل کارشناسي : 1399-1403  </li>
-                    <li>دوران تحصيل کارشناسي ارشد:1403 تا کنون  </li>
-                </ul>
-            </div>
+        <div class="profile-info">
 
-            <div id="projects" class="tabcontent" style="display:none" >
-                <h3>سوابق پروژه ها :</h3>
-                <ul>
-                    <li>طراحی کنترل کننده های PID </li>
-                    <li>پروژه کارشناسی : بهینه سازی و پیش بینی قیمت بازار برق با استفاده از الگوریتم های هوشمند و کنترل فازی   </li>
-                    <li>ممیزی انرژی برای دانشگاه صنعتی شیراز جهت کاهش هزینه مصرفی برق  </li>
-                    <li>استاد کلاس حل تمرین دروس پایه : ریاضی 1 و ریاضی 2 - آمارواحتمال مهندسی و معادلات دیفرانسیل     </li>
-                    <li>استاد کلاس حل تمرین دروس تخصصی مهندسی برق :مدار الکتریکی - مبانی مهندسی برق - الکترونیک 1 - الکترونیک صنعتی و ماشین های الکتریکی 1 </li>
-                </ul>
-            </div>
+            <ul>
+                <li><h1>مهندس علیرضا جعفری</h1></li>
 
-            <div id="organization" class="tabcontent" style="display:none">
-                <h3>سوابق تشکیلاتی :</h3>
-                <ul>
-                    <li>یک دوره عضو اصلی انجمن علمی برق دانشگاه صنعتی شیراز </li>
-                    <li>دو دوره عضویت به عنوان عضو اصلی در شورای صنفی رفاهی دانشجویان دانشگاه صنعتی شیراز </li>
-                    <li>همیار اساتید راهنما در طرح روشنا در دانشگاه صنعتی شیراز جهت مشاوره به دانشجویان ورودی جدید </li>
-                    <li>حضور در جلسات شورای فرهنگی دانشگاه صنعتی شیراز به عنوان نماینده دانشجویی </li>
-                    <li> دستیار ویژه اساتید در برگزاری کلاس حل تمرین دروس پایه و تخصصی مهندسی برق در دانشگاه صنعتی شیراز</li>
-                </ul>
-            </div>
+                <li>
+                    <h2>
+                        فارغ‌التحصیل کارشناسی ارشد مهندسی برق،
+                        گرایش سیستم قدرت، دانشگاه صنعتی شیراز
+                    </h2>
+                </li>
 
-            <div id="interests" class="tabcontent" style="display:none">
-                <h3>علایق :</h3>
-                <ul>
-                    <li>والیبال</li>
-                    <li>فوتسال</li>
-                    <li>فوتبال</li>
-                    <li> پیاده روی و کوهنوردی</li>
-                    <li>رانندگی کردن </li>
-                </ul>
-            </div>
+                <li>
+                    <h2>
+                        فارغ‌التحصیل کارشناسی مهندسی برق،
+                        گرایش کنترل و ابزار دقیق، دانشگاه صنعتی شیراز
+                    </h2>
+                </li>
 
-            <div id="contact" class="tabcontent" style="display:none">
-                <h3>راه های ارتباطی : </h3>
-                <ul>
-                    <li><a href="tel:+989015275997">شماره تماس : 09015275997</a></li>
-                    <li><a href="mailto:ar.jafari@sutech.ac.ir">آدرس ایمیل اول: ar.jafari@sutech.ac.ir</a></li>
-                    <li><a href="mailto:jafarialireza085@gmail.com">آدرس ایمیل دوم : jafarialireza085@gmail.com</a></li>
-                    <li><a href="https://www.instagram.com/mr_alireza.jafari">آیدی صفحه اینستاگرام : @ mr_alireza.jafari</a></li>
-                    <li><a href="https://t.me/Mr_alirezajafari">آیدی تلگرام : @Mr_alirezajafari</a></li>
-                    <li><a href="https://eitaa.com/alirezajafari1380">آيدي ايتا: alirezajafari1380</a></li>
-                    <li><a href="https://ble.ir/mr_alireza_jafari">آيدي بله: mr_alireza_jafari</a></li>
-                    <li>مراجعه حضوری به دانشگاه صنعتی شیراز واقع در بلوار مدرس جنب ایستگاه مترو غدیر دانشکده مهندسی برق و الکترونیک </li>
-                </ul>
-            </div>
+                <li>
+                    <h2>رتبه اول گرایش سیستم قدرت دانشگاه صنعتی شیراز</h2>
+                </li>
+
+                <li>
+                    <h2>رتبه اول گرایش کنترل دانشگاه صنعتی شیراز</h2>
+                </li>
+
+                <li>
+                    <h2>
+                        پذیرفته‌شده بدون آزمون مقطع دکتری تخصصی مهندسی برق،
+                        گرایش قدرت، با سهمیه استعدادهای درخشان
+                        در دانشگاه صنعتی شیراز
+                    </h2>
+                </li>
+
+                <li>
+                    <h2>
+                        دانشجوی دکتری تخصصی مهندسی برق،
+                        گرایش قدرت، دانشگاه صنعتی شیراز
+                    </h2>
+                </li>
+
+                <li>
+                    <h2>
+                        کارشناس تحلیل سیستم‌های انرژی،
+                        مرکز مطالعات انرژی و سیستم‌های قدرت،
+                        دانشگاه صنعتی شیراز
+                    </h2>
+                </li>
+
+                <li>
+                    <h2>
+                        دستیار ویژه اساتید در برگزاری کلاس‌های
+                        حل تمرین دروس پایه و تخصصی مهندسی برق
+                    </h2>
+                </li>
+            </ul>
+
         </div>
-        
-        <script type="text/javascript">
-            !function(){var i="z1LF0H",a=window,d=document;function g(){var g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}"complete"===d.readyState?g():a.attachEvent?a.attachEvent("onload",g):a.addEventListener("load",g,!1);}();
-          </script>
-        <script src="script.js" type="application/javascript"></script>
-        <script id="jalali-library" onload="writeTime()" src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.min.js"></script>
-    </body>
+    </div>
+
+    <hr style="width: 80%;">
+
+    <!-- منوی تب‌ها -->
+    <div class="tabs">
+
+        <button class="tablink active"
+            onclick="openTab(event, 'personality')">
+            مشخصات فردی
+        </button>
+
+        <button class="tablink"
+            onclick="openTab(event, 'projects')">
+            سوابق پروژه‌ها
+        </button>
+
+        <button class="tablink"
+            onclick="openTab(event, 'organization')">
+            سوابق تشکیلاتی
+        </button>
+
+        <button class="tablink"
+            onclick="openTab(event, 'interests')">
+            علایق
+        </button>
+
+        <button class="tablink"
+            onclick="openTab(event, 'contact')">
+            راه‌های ارتباطی
+        </button>
+
+    </div>
+
+    <!-- مشخصات فردی -->
+    <div id="personality" class="tabcontent">
+
+        <h3>مشخصات فردی:</h3>
+
+        <ul>
+            <li>دوران تحصیل کارشناسی: ۱۳۹۹ تا ۱۴۰۳</li>
+            <li>دوران تحصیل کارشناسی ارشد: ۱۴۰۳ تاکنون</li>
+        </ul>
+
+    </div>
+
+    <!-- سوابق پروژه‌ها -->
+    <div id="projects" class="tabcontent" style="display:none">
+
+        <h3>سوابق پروژه‌ها:</h3>
+
+        <ul>
+            <li>طراحی کنترل‌کننده‌های PID</li>
+
+            <li>
+                پروژه کارشناسی: بهینه‌سازی و پیش‌بینی قیمت بازار برق
+                با استفاده از الگوریتم‌های هوشمند و کنترل فازی
+            </li>
+
+            <li>
+                ممیزی انرژی برای دانشگاه صنعتی شیراز
+                با هدف کاهش هزینه مصرف برق
+            </li>
+
+            <li>
+                استاد کلاس حل تمرین دروس پایه:
+                ریاضی ۱ و ۲، آمار و احتمال مهندسی و معادلات دیفرانسیل
+            </li>
+
+            <li>
+                استاد کلاس حل تمرین دروس تخصصی مهندسی برق:
+                مدار الکتریکی، مبانی مهندسی برق، الکترونیک ۱،
+                الکترونیک صنعتی و ماشین‌های الکتریکی ۱
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- سوابق تشکیلاتی -->
+    <div id="organization" class="tabcontent" style="display:none">
+
+        <h3>سوابق تشکیلاتی:</h3>
+
+        <ul>
+            <li>یک دوره عضو اصلی انجمن علمی برق دانشگاه صنعتی شیراز</li>
+
+            <li>
+                دو دوره عضویت به‌عنوان عضو اصلی
+                در شورای صنفی رفاهی دانشجویان دانشگاه صنعتی شیراز
+            </li>
+
+            <li>
+                همیار اساتید راهنما در طرح روشنا
+                جهت مشاوره به دانشجویان ورودی جدید
+            </li>
+
+            <li>
+                حضور در جلسات شورای فرهنگی دانشگاه صنعتی شیراز
+                به‌عنوان نماینده دانشجویی
+            </li>
+
+            <li>
+                دستیار ویژه اساتید در برگزاری کلاس‌های حل تمرین
+                دروس پایه و تخصصی مهندسی برق
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- علایق -->
+    <div id="interests" class="tabcontent" style="display:none">
+
+        <h3>علایق:</h3>
+
+        <ul>
+            <li>والیبال</li>
+            <li>فوتسال</li>
+            <li>فوتبال</li>
+            <li>پیاده‌روی و کوهنوردی</li>
+            <li>رانندگی</li>
+        </ul>
+
+    </div>
+
+    <!-- راه‌های ارتباطی -->
+    <div id="contact" class="tabcontent" style="display:none">
+
+        <h3>راه‌های ارتباطی:</h3>
+
+        <ul>
+
+            <li>
+                <a href="tel:+989015275997">
+                    شماره تماس: 09015275997
+                </a>
+            </li>
+
+            <li>
+                <a href="mailto:ar.jafari@sutech.ac.ir">
+                    ایمیل اول: ar.jafari@sutech.ac.ir
+                </a>
+            </li>
+
+            <li>
+                <a href="mailto:jafarialireza085@gmail.com">
+                    ایمیل دوم: jafarialireza085@gmail.com
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.instagram.com/mr_alireza.jafari"
+                    target="_blank" rel="noopener noreferrer">
+                    اینستاگرام: @mr_alireza.jafari
+                </a>
+            </li>
+
+            <li>
+                <a href="https://t.me/Mr_alirezajafari"
+                    target="_blank" rel="noopener noreferrer">
+                    تلگرام: @Mr_alirezajafari
+                </a>
+            </li>
+
+            <li>
+                <a href="https://eitaa.com/alirezajafari1380"
+                    target="_blank" rel="noopener noreferrer">
+                    ایتا: alirezajafari1380
+                </a>
+            </li>
+
+            <li>
+                <a href="https://ble.ir/mr_alireza_jafari"
+                    target="_blank" rel="noopener noreferrer">
+                    بله: mr_alireza_jafari
+                </a>
+            </li>
+
+            <li>
+                مراجعه حضوری به دانشگاه صنعتی شیراز،
+                بلوار مدرس، جنب ایستگاه مترو غدیر،
+                دانشکده مهندسی برق و الکترونیک
+            </li>
+
+        </ul>
+
+    </div>
+
+    <hr style="width: 80%;">
+
+    <!-- کتابخانه تاریخ شمسی -->
+    <script src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.min.js"></script>
+
+    <!-- توابع اصلی سایت -->
+    <script>
+
+        // مدیریت تب‌ها
+        function openTab(event, tabName) {
+
+            const contents = document.getElementsByClassName("tabcontent");
+
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].style.display = "none";
+            }
+
+            const buttons = document.getElementsByClassName("tablink");
+
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).style.display = "block";
+
+            event.currentTarget.classList.add("active");
+        }
+
+        // نمایش تاریخ شمسی و ساعت
+        function writeTime() {
+
+            const now = new Date();
+
+            const dateElement = document.getElementById("date-time");
+
+            const time = now.toLocaleTimeString("fa-IR", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+            let date = "";
+
+            if (typeof jalaali !== "undefined") {
+
+                const jy = jalaali.toJalaali(
+                    now.getFullYear(),
+                    now.getMonth() + 1,
+                    now.getDate()
+                );
+
+                date = `${jy.jy}/${String(jy.jm).padStart(2, "0")}/${String(jy.jd).padStart(2, "0")}`;
+
+            } else {
+
+                date = now.toLocaleDateString("fa-IR");
+
+            }
+
+            dateElement.textContent = "تاریخ: " + date + " | ساعت: " + time;
+        }
+
+        writeTime();
+
+        setInterval(writeTime, 1000);
+
+    </script>
+
+    <!-- چت آنلاین گفتینو -->
+    <script>
+        !function () {
+            var i = "z1LF0H",
+                a = window,
+                d = document;
+
+            function g() {
+                var g = d.createElement("script"),
+                    s = "https://www.goftino.com/widget/" + i,
+                    l = localStorage.getItem("goftino_" + i);
+
+                g.async = true;
+                g.src = l ? s + "?o=" + l : s;
+
+                d.getElementsByTagName("head")[0].appendChild(g);
+            }
+
+            if (d.readyState === "complete") {
+                g();
+            } else {
+                a.addEventListener("load", g, false);
+            }
+        }();
+    </script>
+
+</body>
 </html>
